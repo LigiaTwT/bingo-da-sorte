@@ -1,0 +1,169 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f7f7f7, #e0f7fa);
+  text-align: center;
+  padding: 20px;
+}
+
+.game-container {
+  background: #fff;
+  padding: 20px;
+  margin: auto;
+  max-width: 500px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+h1 {
+  color: #333;
+}
+
+.buttons {
+  margin: 20px 0;
+}
+
+button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #2980b9;
+}
+
+#resultado {
+  font-weight: bold;
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+.bolinhas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.bola {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin: 5px;
+  transition: transform 0.5s;
+}
+
+.vermelha { background: red; }
+.azul { background: blue; }
+.verde { background: green; }
+
+.feedback {
+  font-size: 24px;
+  height: 40px;
+  margin: 10px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.feedback span {
+  position: absolute;
+  animation: subir 1s ease-out;
+}
+
+@keyframes subir {
+  0% { opacity: 0; transform: translateY(20px); }
+  50% { opacity: 1; transform: translateY(-10px); }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+
+/* Animação de mensagens especiais */
+.mensagem-animada {
+  font-size: 22px;
+  font-weight: bold;
+  position: relative;
+  animation: subirTexto 1.5s ease-out forwards;
+}
+
+@keyframes subirTexto {
+  0% { opacity: 0; transform: translateY(20px); }
+  50% { opacity: 1; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(-30px); }
+}
+
+/* Vitória final */
+.vitoria {
+  color: gold;
+  text-shadow: 0 0 10px #fff, 0 0 20px gold, 0 0 30px orange;
+  animation: brilhar 2s ease-in-out infinite alternate;
+}
+
+@keyframes brilhar {
+  0% { text-shadow: 0 0 5px #fff, 0 0 10px gold; }
+  100% { text-shadow: 0 0 20px #fff, 0 0 40px gold, 0 0 60px orange; }
+}
+
+/* Game Over */
+.gameover {
+  color: red;
+  text-shadow: 0 0 5px black;
+  animation: tremer 0.5s ease-in-out 3;
+}
+
+@keyframes tremer {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}
+
+/* Modal Tutorial */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 80%;
+  max-width: 400px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #000;
+}
+
+/* Transição visual para mudança de nível */
+.transicao-nivel {
+  animation: fadeLevel 1s ease-in-out;
+}
+
+@keyframes fadeLevel {
+  0%   { opacity: 0; transform: scale(0.8); }
+  50%  { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}

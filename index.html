@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingo da Sorte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1>🎉 Bingo da Sorte 🎉</h1>
+    <p id="nivel">Nível: 1 (Com reposição)</p>
+    <p id="moedas">Moedas: 10</p>
+
+    <div class="aposta">
+      <label for="valorAposta">Valor da aposta:</label>
+      <input type="number" id="valorAposta" min="1" value="1">
+    </div>
+
+    <div class="buttons">
+      <button onclick="jogar('vermelha')">Vermelha 🔴</button>
+      <button onclick="jogar('azul')">Azul 🔵</button>
+      <button onclick="jogar('verde')">Verde 🟢</button>
+    </div>
+
+    <p id="resultado"></p>
+    <div id="feedback" class="feedback"></div>
+
+    <div class="bolsa">
+      <h3>Bolas na bolsa:</h3>
+      <div id="estadoBolsa" class="bolinhas"></div>
+    </div>
+
+    <div class="historico">
+      <h3>Histórico de sorteios:</h3>
+      <div id="historico" class="bolinhas"></div>
+    </div>
+
+    <button onclick="resetar()">🔄 Resetar Jogo</button>
+    <button onclick="mostrarTutorial()">📖 Ver Tutorial</button>
+  </div>
+
+  <!-- Modal do Tutorial -->
+  <div id="tutorialModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="fecharTutorial()">&times;</span>
+      <h2>Como jogar</h2>
+      <p>🎯 Escolha uma cor e valor da aposta.</p>
+      <p>🎲 Nível 1: com reposição das bolas (mais fácil).</p>
+      <p>🎲 Nível 2: sem reposição das bolas (mais difícil).</p>
+      <p>💰 Acertando, você ganha moedas; errando, perde moedas.</p>
+      <p>🏆 Objetivo: acumular moedas para passar de nível e vencer o jogo!</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
